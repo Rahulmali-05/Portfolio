@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rahul | Personal Portfolio</title>
+    <meta name="description" content="Welcome to Rahul's personal portfolio. A curious mind exploring new ideas, technology, and possibilities.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #080d1a;
+            --card: #111a2e;
+            --blue: #38bdf8;
+            --purple: #a78bfa;
+            --text: #f1f5f9;
+            --muted: #a6b3c7;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 13, 26, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #1e293b;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--blue);
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            font-size: 14px;
+            color: var(--muted);
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+        }
+
+        section {
+            padding: 85px 10%;
+            scroll-margin-top: 75px;
+        }
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background:
+                radial-gradient(
+                    ellipse at 85% 30%,
+                    rgba(56, 189, 248, 0.12),
+                    transparent 45%
+                );
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 9vw, 88px);
+            line-height: 1.12;
+            margin: 20px 0;
+            letter-spacing: -3px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                var(--blue),
+                var(--purple)
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 29px);
+            color: #d4deed;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .hero p,
+        .about-text {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            border: 1px solid var(--blue);
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            color: #08111e;
+            background: var(--blue);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 25px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-secondary {
+            color: var(--blue);
+        }
+
+        .section-label {
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 5vw, 42px);
+            margin: 8px 0 28px;
+        }
+
+        .about-box {
+            padding: 32px;
+            background: var(--card);
+            border: 1px solid #25334c;
+            border-radius: 16px;
+        }
+
+        .about-box p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .about-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 28px;
+            border: 1px solid #25334c;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--blue);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .contact-box {
+            background: linear-gradient(
+                135deg,
+                #111a2e,
+                #17233c
+            );
+            border: 1px solid #25334c;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .email-link {
+            color: var(--blue);
+            overflow-wrap: anywhere;
+        }
+
+        .github-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--blue);
+            font-weight: bold;
+        }
+
+        footer {
+            padding: 25px 8%;
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid #1e293b;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--blue);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .hero {
+                min-height: 78vh;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .about-box,
+            .contact-box {
+                padding: 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="#home" class="logo">RAHUL<span>.</span></a>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#interests">Interests</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <p class="eyebrow">WELCOME TO MY WORLD</p>
+
+        <h1>
+            Hey, I'm<br>
+            <span class="gradient-text">Rahul.</span>
+        </h1>
+
+        <h2>A Curious Mind. An Explorer. A Learner.</h2>
+
+        <p>
+            I love discovering new things, exploring fresh ideas,
+            and learning about the world around me. I'm at the
+            beginning of my journey, and I'm excited to see where
+            curiosity takes me.
+        </p>
+
+        <div class="buttons">
+            <a href="#about" class="btn btn-primary">
+                Discover My Story
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+                Get In Touch
+            </a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <p class="section-label">A LITTLE ABOUT ME</p>
+        <h2 class="section-title">Curiosity is my starting point.</h2>
+
+        <div class="about-box">
+            <p>
+                Hey! I'm Rahul, someone who enjoys discovering new
+                things and looking beyond what I already know.
+            </p>
+
+            <p>
+                I believe every new idea is an opportunity to learn
+                something valuable. Whether it's exploring technology,
+                understanding how things work, or finding something
+                completely unexpected, I enjoy the journey of discovery.
+            </p>
+
+            <p>
+                I'm just getting started, and this portfolio is a
+                small step in documenting my journey, interests,
+                and future projects.
+            </p>
+        </div>
+    </section>
+
+    <!-- Interests -->
+    <section id="interests">
+        <p class="section-label">WHAT DRIVES ME</p>
+        <h2 class="section-title">My Interests</h2>
+
+        <div class="cards">
+            <article class="card">
+                <div class="card-icon">🔎</div>
+                <h3>Discovering</h3>
+                <p>
+                    Exploring unfamiliar topics, asking questions,
+                    and uncovering interesting things.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">💡</div>
+                <h3>New Ideas</h3>
+                <p>
+                    Staying curious about different perspectives,
+                    creative ideas, and possibilities.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🌱</div>
+                <h3>Learning</h3>
+                <p>
+                    Taking things one step at a time and building
+                    knowledge through exploration.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <p class="section-label">MY JOURNEY</p>
+        <h2 class="section-title">Projects & Experiments</h2>
+
+        <p class="about-text">
+            Every journey starts somewhere. This website is my first
+            portfolio project, and I'll add more projects as I create
+            and explore new things.
+        </p>
+
+        <div class="cards">
+            <article class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Personal Portfolio</h3>
+                <p>
+                    My own corner of the internet, built with HTML
+                    and CSS and published using GitHub Pages.
+                </p>
+                <a
+                    class="github-link"
+                    href="https://github.com/RAHULzz/RAHULzz.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Repository ↗
+                </a>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🚀</div>
+                <h3>Coming Soon</h3>
+                <p>
+                    New ideas, experiments, and projects will find
+                    their place here as my journey continues.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <p class="section-label">LET'S CONNECT</p>
+        <h2 class="section-title">Have something interesting?</h2>
+
+        <div class="contact-box">
+            <p>
+                I'm always open to discovering something new.
+                Feel free to reach out or check out my GitHub profile.
+            </p>
+
+            <p>
+                Email:
+                <a class="email-link"
+                   href="mailto:rahul123@gmail.com">
+                    rahul123@gmail.com
+                </a>
+            </p>
+
+            <a
+                class="btn btn-primary"
+                href="https://github.com/RAHULzz"
+                target="_blank"
+                rel="noopener noreferrer">
+                Visit My GitHub
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            Designed with curiosity by
+            <span>Rahul</span> · © 2026
+        </p>
+        <p>Every expert was once a beginner.</p>
+    </footer>
+
+</body>
+</html>
